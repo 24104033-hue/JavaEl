@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Department Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1 class="header-title" style="margin:0;">Intracollege Sports</h1>
+            <div class="module-title" th:text="${dept} + ' Portal'"></div>
+        </div>
+        <div class="glass-card">
+            <h2>Welcome <span th:text="${dept}"></span></h2>
+            <ul class="nav-links">
+                <li><a th:href="@{/department/register(dept=${dept})}">Register to Event</a></li>
+                <li><a th:href="@{/department/points(dept=${dept})}">View My Points</a></li>
+                <li><a th:href="@{/department/event-details(dept=${dept})}">View Event Details</a></li>
+                <li><a href="/" class="logout-btn">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

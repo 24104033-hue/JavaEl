@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register to Event</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1 class="header-title" style="margin:0;">Intracollege Sports</h1>
+            <div class="module-title" th:text="${dept} + ' Portal'"></div>
+        </div>
+        <div class="glass-card">
+            <h2>Available Events</h2>
+            <form action="/department/register/form" method="get">
+                <input type="hidden" name="dept" th:value="${dept}" />
+                <div class="form-group">
+                    <label>Select Event</label>
+                    <select name="eventId" id="eventSelect" required onchange="showEventDetails()">
+                        <option value="" disabled selected>-- Select an Event --</option>
+                        <option th:each="event : ${events}" th:value="${event.id}" th:text="${event.name + ' (' + event.type + ')'}"
+                                th:data-category="${event.category}"
+                                th:data-max="${event.maxPlayers}"
+                                th:data-win="${event.winPts}"
+                                th:data-run="${event.runPts}"
+                                th:data-date="${schedules[event.id] != null ? schedules[event.id].date : 'N/A'}"
+                                th:data-time="${schedules[event.id] != null ? schedules[event.id].time : 'N/A'}"
+                                th:data-venue="${schedules[event.id] != null ? schedules[event.id].venue : 'N/A'}"></option>
+                    </select>
+                </div>
+                <div id="eventDetails" style="display:none; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3 style="margin-top:0; color:var(--primary-color);">Event Details</h3>
+                    <p style="margin: 5px 0;"><strong>Category:</strong> <span id="detCategory"></span></p>
+                    <p style="margin: 5px 0;"><strong>Max Players:</strong> <span id="detMax"></span></p>
+                    <p style="margin: 5px 0;"><strong>Points:</strong> <span id="detWin"></span> (Win) / <span id="detRun"></span> (Runner-up)</p>
+                    <h4 style="margin: 15px 0 5px 0; color:var(--text-primary);">Schedule</h4>
+                    <p style="margin: 5px 0;"><strong>Date:</strong> <span id="detDate"></span></p>
+                    <p style="margin: 5px 0;"><strong>Time:</strong> <span id="detTime"></span></p>
+                    <p style="margin: 5px 0;"><strong>Venue:</strong> <span id="detVenue"></span></p>
+                </div>
+                <button type="submit" class="btn-primary">Proceed to Registration</button>
+            </form>
+            <a th:href="@{/department(dept=${dept})}" class="back-link">← Back to Dashboard</a>
+        </div>
+    </div>
+    </div>
+    <script>
+        function showEventDetails() {
+            var select = document.getElementById("eventSelect");
+            var detailsDiv = document.getElementById("eventDetails");
+            
+            if (!select.value) {
+                detailsDiv.style.display = "none";
+                return;
+            }
+            
+            var option = select.options[select.selectedIndex];
+            document.getElementById("detCategory").textContent = option.getAttribute("data-category");
+            document.getElementById("detMax").textContent = option.getAttribute("data-max");
+            document.getElementById("detWin").textContent = option.getAttribute("data-win");
+            document.getElementById("detRun").textContent = option.getAttribute("data-run");
+            document.getElementById("detDate").textContent = option.getAttribute("data-date");
+            document.getElementById("detTime").textContent = option.getAttribute("data-time");
+            document.getElementById("detVenue").textContent = option.getAttribute("data-venue");
+            
+            detailsDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>

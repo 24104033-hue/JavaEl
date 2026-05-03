@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Fixtures</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1 class="header-title" style="margin:0;">Intracollege Sports</h1>
+            <div class="module-title">Coordinator Portal</div>
+        </div>
+        <div class="glass-card">
+            <h2>View Fixtures</h2>
+            <form action="/coordinator/fixtures/view" method="get" style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label>Enter Event ID</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="number" name="eventId" required/>
+                        <button type="submit" class="btn-primary" style="width:auto;">View</button>
+                    </div>
+                </div>
+            </form>
+            <div th:if="${fixtures != null}">
+                <h3>Matches</h3>
+                <table>
+                    <thead><tr><th>Match Details</th></tr></thead>
+                    <tbody>
+                        <tr th:each="f : ${fixtures}">
+                            <td th:text="${f.matchDetails}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <a href="/coordinator" class="back-link">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

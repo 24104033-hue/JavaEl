@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Event Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1 class="header-title" style="margin:0;">Intracollege Sports</h1>
+            <div class="module-title" th:text="${dept} + ' Portal'"></div>
+        </div>
+        <div class="glass-card">
+            <h2>All Event Details</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Event Name</th>
+                            <th>Department Role</th>
+                            <th>Department Name</th>
+                            <th>Player Name</th>
+                            <th>Roll No</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="detail : ${eventDetails}">
+                            <td th:text="${detail.eventId}"></td>
+                            <td th:text="${detail.eventName}"></td>
+                            <td th:text="${detail.deptRole}"></td>
+                            <td th:text="${detail.deptName}"></td>
+                            <td th:text="${detail.playerName}"></td>
+                            <td th:text="${detail.rollNo}"></td>
+                            <td th:text="${detail.year}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(eventDetails)}">
+                            <td colspan="7" style="text-align:center;">No event details available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-actions" style="margin-top: 20px;">
+                <a th:href="@{/department(dept=${dept})}" class="btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
